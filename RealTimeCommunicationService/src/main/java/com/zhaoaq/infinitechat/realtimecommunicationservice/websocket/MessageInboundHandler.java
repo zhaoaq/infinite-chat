@@ -3,6 +3,7 @@ package com.zhaoaq.infinitechat.realtimecommunicationservice.websocket;
 
 import cn.hutool.json.JSONUtil;
 import com.zhaoaq.infinitechat.realtimecommunicationservice.constants.MessageTpyeEnum;
+import com.zhaoaq.infinitechat.realtimecommunicationservice.constants.UserConstants;
 import com.zhaoaq.infinitechat.realtimecommunicationservice.exception.MessageTypeException;
 import com.zhaoaq.infinitechat.realtimecommunicationservice.model.ACKData;
 import com.zhaoaq.infinitechat.realtimecommunicationservice.model.LogOutData;
@@ -16,7 +17,11 @@ import io.netty.channel.SimpleChannelInboundHandler;
 import io.netty.handler.codec.http.websocketx.TextWebSocketFrame;
 import io.netty.handler.codec.http.websocketx.WebSocketServerProtocolHandler;
 import io.netty.handler.timeout.IdleStateEvent;
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.redis.core.StringRedisTemplate;
+
+import java.net.InetAddress;
 
 /**
  * @program: InfiniteChat
@@ -27,7 +32,11 @@ import lombok.extern.slf4j.Slf4j;
  **/
 @Slf4j
 @Sharable // 这个类可以供全局共享
+@AllArgsConstructor
 public class MessageInboundHandler extends SimpleChannelInboundHandler<TextWebSocketFrame> {
+
+    private StringRedisTemplate redisTemplate;
+    
     @Override
     protected void channelRead0(ChannelHandlerContext ctx, TextWebSocketFrame msg) throws Exception {
         log.info("接收到消息：{}", msg.text());
@@ -135,6 +144,9 @@ public class MessageInboundHandler extends SimpleChannelInboundHandler<TextWebSo
                 return;
             }
 
+            // 将登录信息放入到 redis，用户与 netty 服务器的映射
+            redisTemplate.opsForValue().set(UserConstants.USER_SESSION + userUuid, InetAddress.getLocalHost().getHostAddress());
+
             // 如果用户已登录，断开之前的连接并拒绝新的连接
             // 避免同一账号多地同时登录
             Channel channel = ChannelManager.getChannelByUserUuid(userUuid);
@@ -176,6 +188,8 @@ public class MessageInboundHandler extends SimpleChannelInboundHandler<TextWebSo
             if(ctx.channel() != null){
                 ctx.channel().close();
             }
+            // 删除redis中的用户信息
+            redisTemplate.delete(UserConstants.USER_SESSION + userUuid);
         }
     }
 

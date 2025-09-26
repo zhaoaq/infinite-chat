@@ -2,10 +2,14 @@ package com.zhaoaq.infinitechat.authenticationservice.exception;
 
 import com.zhaoaq.infinitechat.authenticationservice.common.Result;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.util.HashMap;
 
 /**
  * @program: InfiniteChat
@@ -44,6 +48,21 @@ public class GlobalExceptionHandler {
     public Result<?> handleDatabaseException(DatabaseException  err){
         log.error("数据库错误：{}", err.getMessage());
         return Result.DatabaseError(err.getMessage()); // 不用用枚举类给code了，因为这是服务器内部错误
+    }
+
+    @ExceptionHandler(value = MethodArgumentNotValidException.class) // MethodArgumentNotValidException
+    public Result<?> handleValidException(MethodArgumentNotValidException e){
+        // 获取数据绑定结果，包含所有校验失败的字段信息
+        BindingResult bindingResult = e.getBindingResult();
+        HashMap<String, String> errorMap = new HashMap<>();
+
+        //将每个出错字段的名称和错误信息存入
+        bindingResult.getFieldErrors().forEach(fieldError -> {
+            errorMap.put(fieldError.getField(), fieldError.getDefaultMessage());
+        });
+
+        log.error("数据校验出现问题，错误信息为：{}", e.getMessage(), errorMap);
+        return Result.ValidError(errorMap.toString()); // 不用用枚举类给code了，因为这是服务器内部错误
     }
 
 

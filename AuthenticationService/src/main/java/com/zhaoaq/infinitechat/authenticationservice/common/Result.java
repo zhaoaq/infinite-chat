@@ -50,4 +50,9 @@ public class Result<T> {
         return r.setCode(code).setMessage(message); // 用code是因为这个状态吗是我们自定义的
     }
 
+    // 校验异常
+    public static <T> Result<T> ValidError(String message){
+        Result<T> r = new Result<>();
+        return r.setCode(HttpStatus.BAD_REQUEST.value()).setMessage(message);
+    }
 }

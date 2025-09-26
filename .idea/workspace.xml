@@ -4,7 +4,37 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9403cacb-95b5-4cda-9d04-b2d3337f6bfe" name="Changes" comment="" />
+    <list default="true" id="9403cacb-95b5-4cda-9d04-b2d3337f6bfe" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/common/Result.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/constants/MessageRcvTypeEnum.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/constants/PushTypeEnum.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/constants/UserConstants.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/controller/RcvMsgController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/data/receivemessage/ReceiveMessageRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/data/receivemessage/ReceiveMessageResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/exception/GlobalExceptionHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/exception/ServiceException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/model/Message.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/model/PictureMessage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/model/PictureMessageBody.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/model/TextMessage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/model/TextMessageBody.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/service/RcvMsgService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/service/impl/NettyMessageService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/service/impl/RcvMsgServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthenticationService/src/main/java/com/zhaoaq/infinitechat/authenticationservice/common/Result.java" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/src/main/java/com/zhaoaq/infinitechat/authenticationservice/common/Result.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthenticationService/src/main/java/com/zhaoaq/infinitechat/authenticationservice/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/src/main/java/com/zhaoaq/infinitechat/authenticationservice/exception/GlobalExceptionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthenticationService/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/common/Result.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/common/Result.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/exception/GlobalExceptionHandler.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/exception/GlobalExceptionHandler.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/utils/JwtUtil.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/utils/JwtUtil.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Gateway/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/Gateway/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RealTimeCommunicationService/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/RealTimeCommunicationService/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/websocket/MessageInboundHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/websocket/MessageInboundHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/websocket/NettyServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/websocket/NettyServer.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -13,16 +43,32 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Interface" />
         <option value="Enum" />
-        <option value="Class" />
         <option value="Exception" />
+        <option value="Class" />
       </list>
     </option>
   </component>
-  <component name="KubernetesApiPersistence"><![CDATA[{}]]></component>
-  <component name="KubernetesApiProvider"><![CDATA[{
-  "isMigrated": true
-}]]></component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;zhaoaq&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://zhaoaq@github.com/zhaoaq/infinite-chat.git&quot;,
+    &quot;accountId&quot;: &quot;00a20940-eb2f-4957-9867-4c36169ae193&quot;
+  }
+}</component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -43,14 +89,17 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Maven.InfiniteChat [clean].executor": "Run",
     "RequestMappingsPanelOrder0": "0",
     "RequestMappingsPanelOrder1": "1",
     "RequestMappingsPanelWidth0": "75",
     "RequestMappingsPanelWidth1": "75",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "Spring Boot.AuthenticationServiceApplication.executor": "Run",
     "Spring Boot.GatewayApplication.executor": "Run",
     "Spring Boot.RealTimeCommunicationServiceApplication.executor": "Run",
+    "git-widget-placeholder": "master",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -65,6 +114,9 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="ReactorSettings">
+    <option name="notificationShown" value="true" />
+  </component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/AuthenticationService/src/main/resources/generator.mapper" />
@@ -147,7 +199,10 @@
       <updated>1758304613643</updated>
       <workItem from="1758304614757" duration="17389000" />
       <workItem from="1758514904533" duration="2244000" />
-      <workItem from="1758517594391" duration="31192000" />
+      <workItem from="1758517594391" duration="40609000" />
+      <workItem from="1758801531389" duration="146000" />
+      <workItem from="1758801686269" duration="14673000" />
+      <workItem from="1758881410335" duration="4392000" />
     </task>
     <servers />
   </component>
