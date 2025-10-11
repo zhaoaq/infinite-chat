@@ -4,138 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9403cacb-95b5-4cda-9d04-b2d3337f6bfe" name="Changes" comment="feat: offline(unfinished), messageservice">
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/AuthenticationService/src/main/java/com/zhaoaq/infinitechat/authenticationservice/mapper/UserBalanceMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/AuthenticationService/src/main/java/com/zhaoaq/infinitechat/authenticationservice/model/UserBalance.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ContactService/src/main/java/com/zhaoaq/infinitechat/contactservice/ContactController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ContactService/src/main/java/com/zhaoaq/infinitechat/contactservice/common/Result.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ContactService/src/main/java/com/zhaoaq/infinitechat/contactservice/data/user/UserRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ContactService/src/main/java/com/zhaoaq/infinitechat/contactservice/data/user/UserResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/common/Result.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/common/ServiceException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/conf/JsonConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/conf/MyBatisPlusConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/conf/PreventDuplicateSubmitAspect.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/conf/RedisConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/constants/BalanceLogType.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/constants/ConfigEnum.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/constants/RedPacketConstants.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/constants/RedPacketStatus.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/constants/SessionType.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/constants/UserConstants.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/controller/RedPacketController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/controller/SendMsgController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/data/getRedPacket/RedPacketResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/data/receiveRedPacket/ReceiveRedPacketRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/data/receiveRedPacket/ReceiveRedPacketResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/data/receiveRedPacket/RedPacketUser.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/data/sendMsg/AppMessage.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/data/sendMsg/SendMsgRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/data/sendMsg/SendMsgResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/data/sendRedPacket/RedPacketMessageBody.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/data/sendRedPacket/SendRedPacketRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/data/sendRedPacket/SendRedPacketResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/feign/ContactServiceFeign.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/mapper/BalanceLogMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/mapper/FriendMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/mapper/MessageMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/mapper/RedPacketMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/mapper/RedPacketReceiveMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/mapper/SessionMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/mapper/UserBalanceMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/mapper/UserMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/mapper/UserSessionMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/model/BalanceLog.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/model/Friend.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/model/Message.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/model/RedPacket.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/model/RedPacketReceive.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/model/Session.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/model/User.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/model/UserBalance.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/model/UserSession.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/service/GetRedPacketService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/service/MessageService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/service/RedPacketReceiveService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/service/RedPacketService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/service/SessionService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/service/UserService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/service/UserSessionService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/service/impl/MessageServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/service/impl/RedPacketServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/service/impl/SessionServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/service/impl/UserServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/service/impl/UserSessionServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/utils/PreventDuplicateSubmit.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/java/com/zhaoaq/infinitechat/messagingservice/utils/RedPacketExpireListener.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/resources/mapper/MessageMapper.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/resources/mapper/SessionMapper.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/resources/mapper/UserMapper.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/MessagingService/src/main/resources/mapper/UserSessionMapper.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/constants/kafka/KafkaConstants.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/consumer/MessageConsumer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/model/Message.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/model/RedPacket.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/model/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/src/main/java/com/zhaoaq/infinitechat/authenticationservice/mapper/UserMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/src/main/java/com/zhaoaq/infinitechat/authenticationservice/mapper/UserMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/src/main/java/com/zhaoaq/infinitechat/authenticationservice/service/impl/UserServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/src/main/java/com/zhaoaq/infinitechat/authenticationservice/service/impl/UserServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/src/main/java/com/zhaoaq/infinitechat/authenticationservice/utils/JwtUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/src/main/java/com/zhaoaq/infinitechat/authenticationservice/utils/JwtUtil.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/AuthenticationServiceApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/AuthenticationServiceApplication.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/common/Result.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/common/Result.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/config/Interceptors.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/config/Interceptors.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/config/JwtHandler.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/config/JwtHandler.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/config/MinioConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/config/MinioConfig.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/config/MyBatisPlusConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/config/MyBatisPlusConfig.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/config/RedisConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/config/RedisConfig.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/config/SourceHandler.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/config/SourceHandler.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/constants/common/config/ConfigEnum.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/constants/common/config/ConfigEnum.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/constants/common/config/OSSConstant.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/constants/common/config/OSSConstant.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/constants/common/config/TimeOutEnum.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/constants/common/config/TimeOutEnum.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/constants/common/user/ErrorEnum.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/constants/common/user/ErrorEnum.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/constants/common/user/registerConstant.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/constants/common/user/registerConstant.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/controller/CommonController.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/controller/CommonController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/controller/UserController.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/controller/UserController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/common/sms/SMSRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/common/sms/SMSRequest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/common/sms/SMSResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/common/sms/SMSResponse.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/common/uploadUrl/UploadUrlRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/common/uploadUrl/UploadUrlRequest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/common/uploadUrl/UploadUrlResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/common/uploadUrl/UploadUrlResponse.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/user/login/LoginRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/user/login/LoginRequest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/user/login/LoginResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/user/login/LoginResponse.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/user/loginCode/LoginCodeRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/user/loginCode/LoginCodeRequest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/user/loginCode/LoginCodeResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/user/loginCode/LoginCodeResponse.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/user/register/RegisterRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/user/register/RegisterRequest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/user/register/RegisterResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/user/register/RegisterResponse.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/user/updateAvatarRequest/UpdateAvatarRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/user/updateAvatarRequest/UpdateAvatarRequest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/user/updateAvatarRequest/UpdateAvatarResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/data/user/updateAvatarRequest/UpdateAvatarResponse.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/exception/CodeException.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/exception/CodeException.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/exception/DatabaseException.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/exception/DatabaseException.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/exception/GlobalExceptionHandler.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/exception/GlobalExceptionHandler.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/exception/UserException.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/exception/UserException.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/mapper/UserMapper.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/mapper/UserMapper.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/model/User.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/model/User.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/service/CommonService.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/service/CommonService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/service/UserService.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/service/UserService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/service/impl/CommonServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/service/impl/CommonServiceImpl.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/service/impl/UserServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/service/impl/UserServiceImpl.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/utils/JavaLineCounter.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/utils/JavaLineCounter.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/utils/JwtUtil.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/utils/JwtUtil.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/utils/NickNameGenratorUtil.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/utils/NickNameGenratorUtil.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/utils/OSSUtil.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/utils/OSSUtil.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/utils/RamdomNumUtil.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/utils/RamdomNumUtil.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/utils/SendMailUtil.class" beforeDir="false" afterPath="$PROJECT_DIR$/AuthenticationService/target/classes/com/zhaoaq/infinitechat/authenticationservice/utils/SendMailUtil.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RealTimeCommunicationService/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/RealTimeCommunicationService/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/controller/RcvMsgController.java" beforeDir="false" afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/controller/RcvMsgController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/data/receivemessage/ReceiveMessageRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/data/receivemessage/ReceiveMessageRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/utils/JwtUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/utils/JwtUtil.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/websocket/MessageInboundHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/RealTimeCommunicationService/src/main/java/com/zhaoaq/infinitechat/realtimecommunicationservice/websocket/MessageInboundHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-    </list>
+    <list default="true" id="9403cacb-95b5-4cda-9d04-b2d3337f6bfe" name="Changes" comment="feat: offline(unfinished), messageservice" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -353,7 +222,7 @@
       <workItem from="1759377545540" duration="40719000" />
       <workItem from="1760019177618" duration="5709000" />
       <workItem from="1760027239622" duration="1617000" />
-      <workItem from="1760164977144" duration="685000" />
+      <workItem from="1760164977144" duration="1497000" />
     </task>
     <task id="LOCAL-00001" summary="feat: websocket module finished(untested)">
       <option name="closed" value="true" />
@@ -363,7 +232,15 @@
       <option name="project" value="LOCAL" />
       <updated>1758910802651</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="feat: offline(unfinished), messageservice">
+      <option name="closed" value="true" />
+      <created>1760165783120</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1760165783120</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
