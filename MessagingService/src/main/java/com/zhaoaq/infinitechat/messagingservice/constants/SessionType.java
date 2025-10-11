@@ -1,0 +1,13 @@
+package com.zhaoaq.infinitechat.messagingservice.constants;
+
+public enum SessionType {
+    SINGLE(1), GROUP(2);
+
+    private int type;
+
+    private final int value;
+
+    SessionType(int value) {this.value = value;}
+
+    public int getValue() {return value;}
+}

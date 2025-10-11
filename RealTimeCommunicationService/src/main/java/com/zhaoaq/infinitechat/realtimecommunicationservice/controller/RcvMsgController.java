@@ -28,7 +28,7 @@ import javax.validation.Valid;
 public class RcvMsgController {
     @Autowired
     private RcvMsgService rcvMsgService;
-    @PostMapping("/rcv")
+    @PostMapping("/user")
     public Result<ReceiveMessageResponse> receiveMessage(@Valid @RequestBody ReceiveMessageRequest request){
         ReceiveMessageResponse response = rcvMsgService.receiveMessage(request);
         return Result.OK(response);

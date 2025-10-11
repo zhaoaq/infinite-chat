@@ -19,21 +19,21 @@ import java.util.List;
 // 根据接口
 public class ReceiveMessageRequest {
 
-    @NotEmpty(message = "接收用户ID不能为空")
-    @Length(min = 1, message = "接收用户列表不能为空")
+    // @NotEmpty(message = "接收用户ID不能为空")
+    // @Length(min = 1, message = "接收用户列表不能为空")
     private List<Long> receiveUserIds;
 
-    @NotEmpty(message = "发送着ID不能为空")
+    // @NotEmpty(message = "发送着ID不能为空")
     private String sendUserId;
 
-    @NotEmpty(message = "会话id不能为空")
+    // @NotEmpty(message = "会话id不能为空")
     private String sessionId; // 会话，给前端看的
 
     private String avatar;
 
     private String userName;
 
-    @NotEmpty(message = "交易类型不能为空")
+    // @NotEmpty(message = "交易类型不能为空")
     private Integer type;
 
     private String messageId;

@@ -28,7 +28,7 @@ public class JwtUtil {
                 .setSubject(userID)
                 .setIssuedAt(new Date())
                 .setExpiration(expireDate)
-                .signWith(SignatureAlgorithm.HS512, ConfigEnum.TOKEN_SECRET_KEY.getText())
+                .signWith(SignatureAlgorithm.HS512, ConfigEnum.TOKEN_SECRET_KEY.getValue())
                 .compact();
     }
     // 解析令牌
@@ -41,7 +41,7 @@ public class JwtUtil {
         Claims claims = null;
         // 解析失败了会抛出异常，所以我们要捕捉一下。token过期、token非法都会导致解析失败
         claims = Jwts.parser()
-                .setSigningKey(ConfigEnum.TOKEN_SECRET_KEY.getValue()) // 设置秘钥
+                .setSigningKey(ConfigEnum.TOKEN_SECRET_KEY.getValue()) // 设置密钥
                 .parseClaimsJws(token)
                 .getBody();
 

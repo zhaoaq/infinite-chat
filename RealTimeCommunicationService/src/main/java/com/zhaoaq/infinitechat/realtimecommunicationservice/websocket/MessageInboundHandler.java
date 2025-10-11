@@ -51,14 +51,11 @@ public class MessageInboundHandler extends SimpleChannelInboundHandler<TextWebSo
         switch(messageTpye){
             case ACK:
                 processACK(messageDTO);
-                break;
             case HEART_BEAT:
                 processHeartBeat(ctx, messageDTO);
-                break;
             case LOG_OUT:
                 processLogOut(ctx, messageDTO);
                 offline(ctx);
-                break;
             default:
                 processIllegal(messageDTO);
         }
@@ -145,6 +142,8 @@ public class MessageInboundHandler extends SimpleChannelInboundHandler<TextWebSo
             }
 
             // 将登录信息放入到 redis，用户与 netty 服务器的映射
+            System.out.println("2025-10-2 "+ UserConstants.USER_SESSION + userUuid);
+            System.out.println("2025-10-2 "+ InetAddress.getLocalHost().getHostAddress());
             redisTemplate.opsForValue().set(UserConstants.USER_SESSION + userUuid, InetAddress.getLocalHost().getHostAddress());
 
             // 如果用户已登录，断开之前的连接并拒绝新的连接
@@ -152,22 +151,20 @@ public class MessageInboundHandler extends SimpleChannelInboundHandler<TextWebSo
             Channel channel = ChannelManager.getChannelByUserUuid(userUuid);
             if (channel != null){
                 ChannelManager.removeUserChannel(userUuid);
-                ChannelManager.removeChannelUser( channel);
-                ctx.close();
+                ChannelManager.removeChannelUser(channel);
+                channel.close(); // 关闭旧连接（关键修改：关闭channel，而非新连接ctx）
             }
 
             // 将新的channel放入其中
             ChannelManager.addUserChannel(userUuid, ctx.channel());
             ChannelManager.addChannelUser(userUuid, ctx.channel());
-            log.info("客户连接成功，用户ID：{}, userUuid + 管道地址：" + ctx.channel().remoteAddress());
+            log.info("客户连接成功， 用户ID：{}",userUuid + "管道地址： " + ctx.channel().remoteAddress());
 
 
         }
-
-
-        log.info("用户下线：{}", ctx.channel().id().asLongText());
     }
 
+    // 下线函数
     public void offline(ChannelHandlerContext ctx){
         // 通过channel获取对应的用户标识
         String userUuid = ChannelManager.getUserByChannel(ctx.channel());
@@ -189,7 +186,7 @@ public class MessageInboundHandler extends SimpleChannelInboundHandler<TextWebSo
                 ctx.channel().close();
             }
             // 删除redis中的用户信息
-            redisTemplate.delete(UserConstants.USER_SESSION + userUuid);
+            redisTemplate.opsForValue().getAndDelete(UserConstants.USER_SESSION + userUuid);
         }
     }
 
@@ -197,10 +194,6 @@ public class MessageInboundHandler extends SimpleChannelInboundHandler<TextWebSo
     private boolean validateToken(String userUuid, String token){
         Claims claims = JwtUtil.parse(token);
         String userId = claims.getSubject();
-//        if (userId == null || !userId.equals(userUuid)){
-//            return false;
-//        }
-//        return true;
         return userId != null && userId.equals(userUuid);
     }
 

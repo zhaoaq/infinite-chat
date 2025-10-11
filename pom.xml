@@ -13,6 +13,9 @@
         <module>AuthenticationService</module>
         <module>Gateway</module>
         <module>RealTimeCommunicationService</module>
+        <module>MessagingService</module>
+        <module>ContactService</module>
+        <module>OfflineDataStoreService</module>
     </modules>
 
 </project>

@@ -17,7 +17,9 @@ import com.zhaoaq.infinitechat.authenticationservice.data.user.updateAvatarReque
 import com.zhaoaq.infinitechat.authenticationservice.exception.CodeException;
 import com.zhaoaq.infinitechat.authenticationservice.exception.DatabaseException;
 import com.zhaoaq.infinitechat.authenticationservice.exception.UserException;
+import com.zhaoaq.infinitechat.authenticationservice.mapper.UserBalanceMapper;
 import com.zhaoaq.infinitechat.authenticationservice.model.User;
+import com.zhaoaq.infinitechat.authenticationservice.model.UserBalance;
 import com.zhaoaq.infinitechat.authenticationservice.service.UserService;
 import com.zhaoaq.infinitechat.authenticationservice.mapper.UserMapper;
 import com.zhaoaq.infinitechat.authenticationservice.utils.JwtUtil;
@@ -27,6 +29,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 /**
 * @author zhaoaq
@@ -38,6 +43,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     @Autowired
     private StringRedisTemplate redisTemplate;
+
+    @Autowired
+    private UserBalanceMapper userBalanceMapper;
 
 
     // 注册功能
@@ -76,6 +84,17 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         boolean isUserSave = this.save(user);
         if(!isUserSave){
             throw new DatabaseException("数据库异常：保存用户信息失败");
+        }
+
+        // 默认初始给1000块钱
+        UserBalance userBalance = new UserBalance()
+                .setUserId(Long.valueOf(user.getUserId()))
+                .setBalance(BigDecimal.valueOf(1000))
+                .setUpdatedAt(LocalDateTime.now());
+
+        int insert = userBalanceMapper.insert(userBalance);
+        if(insert <= 0){
+            throw new DatabaseException("数据库异常：保存用户余额信息失败");
         }
 
         return new RegisterResponse().setPhone(phone); // 注册成功指返回手机号就好
