@@ -60,6 +60,11 @@ public class Message implements Serializable {
      */
     private Date updatedAt;
 
+    // 表示这些字段在数据库表中并不存在，是实体类中的逻辑字段
+//    假设你查询一条消息记录，不仅要拿到消息本身的信息，还想同时拿到：
+//    发送这条消息的用户信息（User 对象）
+//    如果是红包消息，还想拿到红包详情（RedPacket 对象）
+//    这样就不需要分别查询多次数据库，一次查询就能拿到完整的数据。
     @TableField(exist = false)
     private RedPacket redPacket;
 

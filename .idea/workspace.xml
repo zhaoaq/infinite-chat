@@ -4,7 +4,29 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9403cacb-95b5-4cda-9d04-b2d3337f6bfe" name="Changes" comment="feat: offline(unfinished), messageservice" />
+    <list default="true" id="9403cacb-95b5-4cda-9d04-b2d3337f6bfe" name="Changes" comment="feat: offline(unfinished), messageservice">
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/common/MessageBody.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/common/TextMessage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/common/TextMessageBody.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/mapper/MessageMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/mapper/RedPacketMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/mapper/SessionMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/mapper/UserMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/mapper/UserSessionMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/model/Session.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/model/UserSession.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/service/MessageService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/service/SessionService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/service/UserService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/service/UserSessionService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/service/impl/MessageServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/service/impl/SessionServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/service/impl/UserServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/service/impl/UserSessionServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/consumer/MessageConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/consumer/MessageConsumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/model/Message.java" beforeDir="false" afterPath="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/model/Message.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -99,6 +121,9 @@
   </component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/service/impl" />
+      <recent name="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/service" />
+      <recent name="$PROJECT_DIR$/OfflineDataStoreService/src/main/java/com/zhaoaq/infinitechat/offlinedatastoreservice/mapper" />
       <recent name="$PROJECT_DIR$/AuthenticationService/src/main/resources/generator.mapper" />
       <recent name="$PROJECT_DIR$/AuthenticationService/src/main/resources" />
     </key>
@@ -188,10 +213,10 @@
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Spring Boot.OfflineDataStoreServiceApplication" />
         <item itemvalue="Spring Boot.RealTimeCommunicationServiceApplication" />
         <item itemvalue="Spring Boot.GatewayApplication" />
         <item itemvalue="Spring Boot.MessagingServiceApplication" />
-        <item itemvalue="Spring Boot.OfflineDataStoreServiceApplication" />
         <item itemvalue="Spring Boot.AuthenticationServiceApplication" />
       </list>
     </recent_temporary>
@@ -222,7 +247,8 @@
       <workItem from="1759377545540" duration="40719000" />
       <workItem from="1760019177618" duration="5709000" />
       <workItem from="1760027239622" duration="1617000" />
-      <workItem from="1760164977144" duration="1497000" />
+      <workItem from="1760164977144" duration="2679000" />
+      <workItem from="1760322959164" duration="8373000" />
     </task>
     <task id="LOCAL-00001" summary="feat: websocket module finished(untested)">
       <option name="closed" value="true" />
