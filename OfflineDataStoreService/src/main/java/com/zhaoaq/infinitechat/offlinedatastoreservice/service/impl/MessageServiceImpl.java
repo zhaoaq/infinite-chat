@@ -6,9 +6,13 @@ import cn.hutool.json.JSONUtil;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.yulichang.wrapper.MPJLambdaWrapper;
 import com.zhaoaq.infinitechat.offlinedatastoreservice.common.TextMessage;
+import com.zhaoaq.infinitechat.offlinedatastoreservice.constants.config.ConfigEnum;
+import com.zhaoaq.infinitechat.offlinedatastoreservice.data.offlineMessage.*;
 import com.zhaoaq.infinitechat.offlinedatastoreservice.mapper.MessageMapper;
 import com.zhaoaq.infinitechat.offlinedatastoreservice.model.Message;
+import com.zhaoaq.infinitechat.offlinedatastoreservice.model.RedPacket;
 import com.zhaoaq.infinitechat.offlinedatastoreservice.model.Session;
+import com.zhaoaq.infinitechat.offlinedatastoreservice.model.User;
 import com.zhaoaq.infinitechat.offlinedatastoreservice.service.MessageService;
 import com.zhaoaq.infinitechat.offlinedatastoreservice.service.SessionService;
 import com.zhaoaq.infinitechat.offlinedatastoreservice.service.UserSessionService;
@@ -37,8 +41,10 @@ public class MessageServiceImpl extends ServiceImpl<MessageMapper, Message> impl
     @Autowired
     private SessionService sessionService;
 
+    // 获取离线消息
     @Override
     public OfflineMessageResponse getOfflineMessage(OfflineMessageRequest request) {
+        // 需要知道用户有哪些会话
         Set<Long> sessionIds = userSessionService.findSessionIdByUserId(request.getUserId());
 
         OfflineMessageResponse offlineMessageResponse = new OfflineMessageResponse();
@@ -51,23 +57,24 @@ public class MessageServiceImpl extends ServiceImpl<MessageMapper, Message> impl
 
         // 否则去获取session中的消息
         HashMap<Long, List<OfflineMessageDetail>> offlineMsgDetails = this.findOfflineMsgBySessionId(sessionIds, request.getTime());
-        List<Session> sessions = sessionService.listByIds(sessionIds);
+        List<Session> sessions = sessionService.listByIds(sessionIds); // 拿session的信息
 
         for (Session session : sessions) {
             OfflineMessage offlineMsg = new OfflineMessage();
             offlineMsg.setSessionId(session.getId().toString());
             offlineMsg.setSessionType(session.getType());
 
+            // 如果是群聊，设置头像和名字
             if (session.getType() == Integer.valueOf(ConfigEnum.GROUP_TYPE.getValue())) {
                 offlineMsg.setSessionAvatar(ConfigEnum.GROUP_AVATAR.getValue());
                 offlineMsg.setSessionName(session.getName());
             }
 
+            // 通过前面的hashmap返回
             List<OfflineMessageDetail> offlineMessageList = offlineMsgDetails.get(session.getId());
             if (offlineMessageList!=null){
                 offlineMsg.setOfflineMessageDetails(offlineMessageList);
                 offlineMsg.setTotal((long) offlineMessageList.size());
-
                 offlineMessage.add(offlineMsg);
             }
 
@@ -78,22 +85,29 @@ public class MessageServiceImpl extends ServiceImpl<MessageMapper, Message> impl
 
     }
 
+
+
+    // 通过会话id查询离线信息
     public HashMap<Long, List<OfflineMessageDetail>> findOfflineMsgBySessionId(Set<Long> sessionId, String time) {
         HashMap<Long, List<OfflineMessageDetail>> messageMap = new HashMap<>();
 
+        // 用sessionid和createtime作为筛选项
         LocalDateTime dateTime = LocalDateTime.parse(time, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
 
+        // 链接查询，需要pom中引入依赖（继承的是MPJ的mapper）。原生mybatisplus不支持复杂查询
+        // 连的表是红包表和用户表
         MPJLambdaWrapper<Message> wrapper = new MPJLambdaWrapper<Message>()
                 .selectAll(Message.class)
-                .selectAll(RedPacket.class)
+                .selectAll(RedPacket.class)//.class因为MPJ框架需要明确的 Class 对象来识别要操作的实体类型
                 .selectAll(User.class)
-                .selectAssociation(RedPacket.class, Message::getRedPacket)
+                .selectAssociation(RedPacket.class, Message::getRedPacket) //MPJ框架需要明确指定关联的实体类型
                 .selectAssociation(User.class, Message::getUser)
                 .in("t.session_id", sessionId)
                 .ge("t.created_at", dateTime)
-                .leftJoin(RedPacket.class, RedPacket::getRedPacketId, Message::getContent)
+                .leftJoin(RedPacket.class, RedPacket::getRedPacketId, Message::getContent)// 用红包表的id和消息表的内容进行关联
                 .leftJoin(User.class, User::getUserId, Message::getSenderId);
 
+        // Message.class: 指定主实体类型，表示查询结果将映射到 Message 对象
         List<Message> messages = messageMapper.selectJoinList(Message.class, wrapper);
 
         log.info("messages:{}", messages);
@@ -101,6 +115,7 @@ public class MessageServiceImpl extends ServiceImpl<MessageMapper, Message> impl
             OfflineMessageDetail offlineMsgDetail = new OfflineMessageDetail();
             OfflineMessageBody offlineMessageBody = new OfflineMessageBody();
 
+            // 创建日期时间格式化器
             SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 
             offlineMessageBody.setCreatedAt(formatter.format(message.getCreatedAt()));
@@ -139,6 +154,8 @@ public class MessageServiceImpl extends ServiceImpl<MessageMapper, Message> impl
 
         return messageMap;
     }
+
+
 
     // 保存离线消息
     public void saveOfflineMessage(String message) {

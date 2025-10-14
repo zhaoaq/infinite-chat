@@ -5,7 +5,7 @@ import lombok.Data;
 /**
  * @program: InfiniteChat
  * @class: TextMessage
- * @description:
+ * @description:继承自 MessageBody，是 MessageBody 的一个具体实现，专门处理文本消息
  * @author: zhaoaq
  * @create: 2025-10-13 17:56
  **/

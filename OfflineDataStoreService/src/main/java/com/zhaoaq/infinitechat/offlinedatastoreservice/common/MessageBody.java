@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * @program: InfiniteChat
  * @class: MessageBody
- * @description:
+ * @description:被设计为其他具体消息类型的基类
  * @author: zhaoaq
  * @create: 2025-10-13 17:57
  **/

@@ -25,6 +25,8 @@ public class MessageConsumer {
     // 指定主题的消息，并作为消费者组的一员参与消息消费
     @KafkaListener(topics = KafkaConstants.TOPIC, groupId = KafkaConstants.consumerGroupId)
     public void listen(String message) {
+
         log.info("收到kafka消息：{}",  message);
+        messageService.saveOfflineMessage(message); //离线消息保存
     }
 }

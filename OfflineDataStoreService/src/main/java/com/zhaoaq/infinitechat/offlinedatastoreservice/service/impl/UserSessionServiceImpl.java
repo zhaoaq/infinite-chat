@@ -23,6 +23,11 @@ public class UserSessionServiceImpl extends ServiceImpl<UserSessionMapper, UserS
 
         List<UserSession> userSessions = this.baseMapper.selectList(queryWrapper);
 
+        // 将 userSessions 这个 List转换为一个流（Stream），以便进行函数式操作
+        // UserSession::getSessionId 是方法引用，等价于 lambda 表达式 userSession -> userSession.getSessionId()
+        // Collectors.toList() - 收集到 List
+        // Collectors.toSet() - 收集到 Set
+        // Collectors.toMap() - 收集到 Map
         return userSessions.stream().map(UserSession::getSessionId).collect(Collectors.toSet());
     }
 

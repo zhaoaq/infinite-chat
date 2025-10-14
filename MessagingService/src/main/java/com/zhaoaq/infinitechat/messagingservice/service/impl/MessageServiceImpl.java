@@ -10,6 +10,7 @@ import com.zhaoaq.infinitechat.messagingservice.constants.ConfigEnum;
 import com.zhaoaq.infinitechat.messagingservice.constants.SessionType;
 import com.zhaoaq.infinitechat.messagingservice.constants.UserConstants;
 import com.zhaoaq.infinitechat.messagingservice.data.sendMsg.AppMessage;
+import com.zhaoaq.infinitechat.messagingservice.data.sendMsg.KafkaMsgVO;
 import com.zhaoaq.infinitechat.messagingservice.data.sendMsg.SendMsgRequest;
 import com.zhaoaq.infinitechat.messagingservice.data.sendMsg.SendMsgResponse;
 import com.zhaoaq.infinitechat.messagingservice.mapper.FriendMapper;
@@ -30,6 +31,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 import sun.rmi.server.ActivatableRef;
 
@@ -77,6 +79,8 @@ public class MessageServiceImpl extends ServiceImpl<MessageMapper, Message> impl
 
     private final ThreadPoolExecutor groupMessageExecutor;
 
+    private final KafkaTemplate<String, String> kafkaTemplate;
+
     private static final int CORE_POOL_SIZE = 5;
     private static final int MAX_POOL_SIZE = 10;
     private static final long KEEP_ALIVE_TIME = 60L; // 60秒
@@ -87,13 +91,14 @@ public class MessageServiceImpl extends ServiceImpl<MessageMapper, Message> impl
                               DiscoveryClient discoveryClient,
                               UserSessionService userSessionService,
                               SessionService sessionService,
-                              RedisTemplate<String, String> redisTemplate) {
+                              RedisTemplate<String, String> redisTemplate, KafkaTemplate<String, String> kafkaTemplate) {
         this.userService = userService;
         this.friendMapper = friendMapper;
         this.discoveryClient = discoveryClient;
         this.userSessionService = userSessionService;
         this.sessionService = sessionService;
         this.redisTemplate = redisTemplate;
+        this.kafkaTemplate = kafkaTemplate;
         this.groupMessageExecutor = new ThreadPoolExecutor(
                 CORE_POOL_SIZE, // 核心线程数
                 MAX_POOL_SIZE, // 最大线程数
@@ -120,10 +125,29 @@ public class MessageServiceImpl extends ServiceImpl<MessageMapper, Message> impl
 
         // TODO: 发送到kafka
         // TODO: 转发到RealTimeCommunicationService
+        sendKafkaMessage(request, request.getSendUserId(), messageId, createdAt);
         // 4. 通过redis查询接受者的netty服务在哪, 并发消息
         sendRealTimeMessage(request, appMessage, createdAt);
 
         return buildResponseMsgVo(appMessage);
+    }
+
+    // 发消息到kafka
+    private void sendKafkaMessage(SendMsgRequest sendMsgRequest, Long sendUserId, Long messageId, Date createdAt){
+        KafkaMsgVO kafkaMsgVO = new KafkaMsgVO();
+        BeanUtils.copyProperties(sendMsgRequest, kafkaMsgVO);
+        kafkaMsgVO.setMessageId(messageId)
+                .setCreateAt(createdAt);
+
+        String kafkaJSON = JSON.toJSONString(kafkaMsgVO);
+        log.info("发送kafka消息：{}", kafkaJSON);
+        // sendMsgRequest.getSessionId().toString()是key
+        // 为什么？确保消息的有序性，如果一个群聊的消息发到不同的part，会导致消息乱序，因为消费者消费的是不确定先来的一定先插入的
+        // 发到同一个part，所以要设置key。这样存入数据库的顺序就是确定的了
+        kafkaTemplate.send(ConfigEnum.KAFKA_TOPICS.getValue(), sendMsgRequest.getSessionId().toString(), kafkaJSON)
+                .addCallback(result -> log.info("Kafka消息发送成功: {}", result.getRecordMetadata()),
+                        ex -> log.error("Kafka消息发送失败: {}", ex.getMessage()));
+
     }
 
     private void sendRealTimeMessage(SendMsgRequest sendMsgRequest, AppMessage appMessage, Date createdAt) {
